@@ -57,13 +57,14 @@ function update($type,$label) {
 	global $sql;
 	$label= strtolower($label);
 	$sql->query('UPDATE count SET '.$type.'='.$type.'+1,total=total+1');
-	list($nb)=$sql->fetchRow($sql->query('SELECT count(*) FROM top WHERE nom="'.$label.'"'));
+	$nb=$sql->numRows($sql->query('SELECT * FROM top WHERE nom="'.$label.'"'));
 	if($nb==0) $sql->query('INSERT INTO top VALUES ("'.$label.'",1)');
 	else $sql->query('UPDATE top SET nb=nb+1 WHERE nom="'.$label.'"');
 }
 
 function read($type) {
 	global $sql;
+	return 0;
 	$info=$sql->fetchAssoc($res=$sql->query('SELECT total FROM count'));
 	return $info['total'];
 }
@@ -79,6 +80,7 @@ function getTop10() {
 		WHERE 
 			nom NOT LIKE "FFFFFF-000000-%" &&
 			nom NOT LIKE "000000-FFFFFF-%"
+		GROUP BY nom
 		ORDER BY nb DESC LIMIT 0,20
 	');
 	return $res;
@@ -86,6 +88,7 @@ function getTop10() {
 
 function getTotal() {
 	global $sql;
+	return 0;
 	$info=$sql->fetchAssoc($sql->query('SELECT total FROM count'));
 	return $info['total'];
 }

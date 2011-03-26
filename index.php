@@ -1,7 +1,7 @@
 <?php
 require_once('librairies/class.mysql.php');
 $sql = new Sql();
-error_reporting(0);
+//error_reporting(0);
 $submit=false;
 $error='';
 require('librairies/images.php');
@@ -120,6 +120,9 @@ if($submit==true) {
         <option value="33"<?php echo $s[33]; ?>>Bar Circle</option>
         <option value="34"<?php echo $s[34]; ?>>Pik</option>
         <option value="35"<?php echo $s[35]; ?>>Pk</option>
+        <option value="36"<?php echo $s[36]; ?>>Bert</option>
+        <option value="37"<?php echo $s[37]; ?>>Bert2</option>
+        <option value="38"<?php echo $s[38]; ?>>Facebook</option>
       </select>
     </p>
     <p>
@@ -151,39 +154,12 @@ if($submit==true) {
       <div id="loader<?php echo $in; ?>"><?php echo $file; ?></div>
       <?php echo $down; ?> </div>
   </div>
-  <div id="top10">
-    <div id="top10inner">
-      <h2>Top10</h2>
-      <ol>
-        <?php
-          $top=getTop10();
-          for($i=0;$i<10;$i++) {
-          
-          $img=$sql->fetchAssoc($top);
-          
-          $tmp = explode('-',$img['nom']);
-          if($tmp[0]==$tmp[1]) { $i--; continue; }
-          
-          $t[0] = chunk_split($tmp[0],"2","/");
-          $t[1] = chunk_split($tmp[1],"2","/");
-        
-          $img['nom'] = $t[0].$t[1].$tmp[2].'-'.$tmp[3];
-        ?>
-        <li title="Generated <?php echo $img['nb']; ?> time<?php if($img['nb']>1) echo 's'; ?>"><a style="background:#<?php echo $tmp[0]; ?>;" href="download.php?img=cache/<?php echo $img['nom'] ; ?>"><img src="top/<?php echo $img['nom'] ; ?>" alt="activity indicator" /></a></li>
-      <?php } ?>
-      </ol>
-    </div>
-  </div>
   <div id="footer">
     <ul>
-      <li>Code : <a href="http://blog.k1der.net/country">Country</a> (<a href="http://www.k1der.net/blog/country/contact">Contact</a>)</li>
+      <li>Code : <a href="http://yannick.cr">Yannick Croissant</a></li>
       <li>Design : <a href="http://www.kath.fr">Kath</a></li>
-      <li>Already <?php echo getTotal(); ?> gifs served</li>
+	  <li>Generated gifs are totally free for use</li>
     </ul>
-    <script type="text/javascript" src="http://include.reinvigorate.net/re_.js"></script>
-    <script type="text/javascript">
-        re_("h1n34-7dp787fy5u");
-    </script>
   </div>
 <?php echo $error; ?></div>
 </body>

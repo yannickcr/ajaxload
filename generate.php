@@ -1,4 +1,9 @@
 <?php
+$referer = $_SERVER['HTTP_REFERER'];
+$referer = explode('/', $referer);
+$referer = $referer[2];
+if ($referer != 'www.ajaxload.info' && $referer != 'ajaxload.info') die();
+
 require_once('librairies/class.mysql.php');
 $sql = new Sql();
 
@@ -27,7 +32,6 @@ $filepath= 'cache/'.$colors[0].'/'.$colors[1].'/'.$colors[2].'/'.$colors[3].'/'.
 
 
 // Vérification de l'existance du dossier
-
 if(isset($_GET['top'])) {
 	$dir=explode('/',$filepath);
 	$tmp=$dir[0];
@@ -50,6 +54,8 @@ $matrice=file_get_contents('matrices/'.$type.'.php');
 eval('$matrice='.$matrice.';');
 	
 if(!isset($matrice['infos'][3])) $matrice['infos'][3]=10;	// PATCH
+
+define('DELAY',$matrice['infos'][3]);
 
 $gif = createImages($color1,$color2,$matrice);
 my_ImageGifAnimated($gif, $filepath, true, 256, $trans, 0, $matrice['infos'][3]);

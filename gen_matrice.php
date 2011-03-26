@@ -1,9 +1,9 @@
 <?php
 $color1=array(255,255,255);
 
-$imageName = 'img';
-$imageNum = 8;
-$imageSpeed = 5;
+$imageName = 'animation';
+$imageNum = 12;
+$imageSpeed = 10;
 $images=array();
 for($i=1;$i<=$imageNum;$i++) {
 
@@ -17,7 +17,7 @@ for($i=1;$i<=$imageNum;$i++) {
 
 
 $matrice=createMatrice($images);
-file_put_contents('39.php',var_export($matrice,true));
+file_put_contents('35.php',var_export($matrice,true));
 echo "Fini";
 exit();
 

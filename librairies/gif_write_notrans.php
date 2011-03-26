@@ -557,7 +557,7 @@ function WriteTransparentColorIndex($colornum)
         return GIF_ERRWRITE;
     if (WriteByte(1) != GIF_OK)				/*transparent index indicator*/
         return GIF_ERRWRITE;
-    if (WriteWord(0) != GIF_OK)				/* delay time */
+    if (WriteWord(DELAY) != GIF_OK)				/* delay time */
         return GIF_ERRWRITE;
     if (WriteByte($colornum) != GIF_OK)		/* transparent color index */
         return GIF_ERRWRITE;

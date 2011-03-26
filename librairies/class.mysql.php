@@ -38,8 +38,8 @@ class Sql {
 	 * @access	public
 	 */
 	function connection() {
-		$this->db=@mysql_connect('localhost','root','');
-		@mysql_select_db('test2',$this->db);
+		$this->db=@mysql_connect('sql2','ajaxload','password');
+		@mysql_select_db('ajaxload',$this->db);
 	}
 	
 	/**
