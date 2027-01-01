@@ -123,6 +123,7 @@ if($submit==true) {
         <option value="36"<?php echo $s[36]; ?>>Bert</option>
         <option value="37"<?php echo $s[37]; ?>>Bert2</option>
         <option value="38"<?php echo $s[38]; ?>>Facebook</option>
+        <option value="39"<?php echo $s[39]; ?>>Pac-Man</option>
       </select>
     </p>
     <p>
@@ -154,11 +155,13 @@ if($submit==true) {
       <div id="loader<?php echo $in; ?>"><?php echo $file; ?></div>
       <?php echo $down; ?> </div>
   </div>
-  <div id="footer">
+   <div id="footer">
     <ul>
-      <li>Code : <a href="http://yannick.cr">Yannick Croissant</a></li>
-      <li>Design : <a href="http://www.kath.fr">Kath</a></li>
-	  <li>Generated gifs are totally free for use</li>
+      <li>Code : <a href="http://yannick.cr/">Yannick Croissant</a></li>
+      <li>Design : <a href="http://www.kath.fr/">Kath</a></li>
+    </ul>
+    <ul>
+      <li>Generated gifs can be used, modified and distributed under the terms of the ​<a href="http://www.wtfpl.net/">Do What The Fuck You Want To Public License</a>.</li>
     </ul>
   </div>
 <?php echo $error; ?></div>

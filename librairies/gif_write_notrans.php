@@ -141,7 +141,9 @@
 	function FileClose()
 	{
 		global $GIF_OutFile;
-		@fclose($GIF_OutFile);
+		if ($GIF_OutFile !== true) {
+			@fclose($GIF_OutFile);
+		}
 	}
 
 /*========================================================================*

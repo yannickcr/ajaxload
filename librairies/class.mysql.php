@@ -38,7 +38,7 @@ class Sql {
 	 * @access	public
 	 */
 	function connection() {
-		$this->db=@mysql_connect('sql2','ajaxload','password');
+		$this->db=@mysql_connect('sql2','ajaxload','');
 		@mysql_select_db('ajaxload',$this->db);
 	}
 	

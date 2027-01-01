@@ -1,11 +1,13 @@
 <?php
-$referer = $_SERVER['HTTP_REFERER'];
-$referer = explode('/', $referer);
-$referer = $referer[2];
-if ($referer != 'www.ajaxload.info' && $referer != 'ajaxload.info') die();
+if(isset($_SERVER['HTTP_REFERER'])){
+  $referer = $_SERVER['HTTP_REFERER'];
+  $referer = explode('/', $referer);
+  $referer = $referer[2];
+  if ($referer != 'www.ajaxload.info' && $referer != 'ajaxload.info') die();
+}
 
-require_once('librairies/class.mysql.php');
-$sql = new Sql();
+//require_once('librairies/class.mysql.php');
+//$sql = new Sql();
 
 $colors=explode('/',strtolower($_GET['colors']));
 
